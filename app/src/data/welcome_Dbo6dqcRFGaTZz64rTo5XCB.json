@@ -1,0 +1,172 @@
+{
+ "provenance": {
+  "exported_utc": "2026-12-07T10:11:53+00:00",
+  "script": "scientific-data/export_welcome.py",
+  "dataset": "proxima-fusion/coilstellaration",
+  "dataset_revision": "f505cc890ff2f5cf24a6d68f4b5156d0a3fecb5c",
+  "results_shard": "results/train-part-0.parquet",
+  "boundary_dataset": "proxima-fusion/constellaration",
+  "boundary_dataset_revision": "3346beff09e2e57f2b568d49e08e899c82900367",
+  "boundary_shard": "data/train-00001-of-00003.parquet",
+  "loader_reference": "coilstellaration c60811b src/coilstellaration/data_utils.py load_dataframes",
+  "note": "Boundary and results-row values copied unchanged. Chosen for its smooth coils; the selection is described in the script docstring."
+ },
+ "ids": {
+  "requirements_id": "DMsruJMxGxXcbkjYDZyWoVB",
+  "constellaration_boundary_id": "DHjJJkg4tzaSkLtKy2TKciU",
+  "regcoil_coilset_id": "Dbo6dqcRFGaTZz64rTo5XCB",
+  "regcoil_metrics_id": "DBKDJ6RGCckUQanytc2G5dA",
+  "desc_coilset_id": "D8NKF9xk7GBJn84mTHs3RxA",
+  "desc_metrics_id": "DRC7nhT9Hw3Up3joQ7JBhew",
+  "vmecpp_wout_id": "DSJoLEKgPBBKA5WrJiGRVyF"
+ },
+ "results_row": {
+  "desc_metrics/normalized_field_error/min": 3.212632989962676e-07,
+  "desc_metrics/normalized_field_error/mean": 0.002117246060407176,
+  "desc_metrics/normalized_field_error/max": 0.01047377028089534,
+  "desc_metrics/normalized_field_error/std": 0.001973636102921332,
+  "desc_metrics/coil_integrated_curvatures/min": 7.128285173356813,
+  "desc_metrics/coil_integrated_curvatures/mean": 8.720379014620681,
+  "desc_metrics/coil_integrated_curvatures/max": 9.51952431133153,
+  "desc_metrics/coil_integrated_curvatures/std": 0.8264612506462596,
+  "desc_metrics/n_coils_per_half_period": 5.0,
+  "desc_metrics/normalized_coil_to_coil_min_distances/min": 0.4123021436443205,
+  "desc_metrics/normalized_coil_to_coil_min_distances/mean": 0.5448654315195784,
+  "desc_metrics/normalized_coil_to_coil_min_distances/max": 0.7274213775853884,
+  "desc_metrics/normalized_coil_to_coil_min_distances/std": 0.1341445586428823,
+  "desc_metrics/normalized_coil_to_plasma_min_distances/min": 0.8244955172234778,
+  "desc_metrics/normalized_coil_to_plasma_min_distances/mean": 0.9013361268218874,
+  "desc_metrics/normalized_coil_to_plasma_min_distances/max": 0.9949934918495346,
+  "desc_metrics/normalized_coil_to_plasma_min_distances/std": 0.06143690449247853,
+  "desc_metrics/normalized_coil_curvatures/min": -0.8019696160238937,
+  "desc_metrics/normalized_coil_curvatures/mean": 0.4696788021234276,
+  "desc_metrics/normalized_coil_curvatures/max": 2.243480366905243,
+  "desc_metrics/normalized_coil_curvatures/std": 0.3915315242244867,
+  "boundary.n_field_periods": 3,
+  "baseline_labels/meets_relative_error_thresholds": true,
+  "benchmark/stratification": "tight",
+  "benchmark/fixed_shape_track": true,
+  "benchmark/variable_shape_track": true
+ },
+ "boundary": {
+  "r_cos": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.06766007462335435,
+    -0.006142684518352696,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.009464245659128713,
+    -0.01222290629355659,
+    0.21459171925144238,
+    -0.12297797149539418,
+    0.009833502624153063,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    9.440061952672859e-05,
+    0.0007449190706821856,
+    0.005809640017500542,
+    0.006395664004562001,
+    0.0026068319397596442,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "z_sin": [
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.13798449556017262,
+    -0.0010867414202305726,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    -0.007436427783279194,
+    -0.02719297467601359,
+    0.22348077481591605,
+    0.13686715375789926,
+    0.00687179215560434,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0025341615868380717,
+    0.0028709167618051366,
+    0.013221347284810333,
+    -0.010378531845963917,
+    -0.011584714261507981,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "r_sin": null,
+  "z_cos": null,
+  "n_field_periods": 3,
+  "n_periodicity": 1,
+  "is_stellarator_symmetric": true
+ }
+}

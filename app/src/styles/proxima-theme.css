@@ -1,0 +1,209 @@
+/* =====================================================================
+   Proxima Fusion theme for the CoilStellaration Learning Lab
+   ---------------------------------------------------------------------
+   Brand values come from `colors_and_type.css` in the Proxima Fusion design
+   system (claude.ai/design project da7239e4). They were taken from the copy
+   in the Proxima monorepo,
+   experimental/olanestead/robot_maintenance/stellarator-motion-planner/app/proxima-theme.css
+   (commit 15dd81b0fe), because the design project itself could not be read
+   from this session. Do not edit the brand values here: change them in the
+   design system and copy them again.
+
+   Loaded after `global.css`, which it overrides. It changes appearance
+   only, never markup, wording, layout structure or behaviour.
+
+   Two rules apply throughout:
+   - Data colours stay pinned to the scientific palette in global.css
+     (blue = field, green #1a7334 = coils, yellow = current, grey = reference,
+     red = errors). They encode meaning in the plots, so the brand palette
+     does not touch them. The brand teal #34CEB7 is a different colour, used
+     only for UI state.
+   - Brand teal marks only the primary action, the selected state, and focus.
+     It is never used for decoration.
+   ===================================================================== */
+
+/* Inter Tight, self-hosted so the page needs no network. Only weights 400
+   and 500 are loaded, which covers the brand's whole text range. */
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/inter-tight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../assets/fonts/inter-tight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Brand palette */
+  --navy:           #00102E;
+  --pf-teal:        #34CEB7;
+  --white:          #FFFFFF;
+  --steel-blue:     #6293A0;
+  --surface-pale:   #E1EAF2;
+  --surface-cool:   #CEDDE8;
+  --surface-mint:   #E8F7F3;
+  --border-subtle:  rgba(0, 16, 46, 0.12);
+  --border-strong:  rgba(0, 16, 46, 0.28);
+
+  --radius-sm: 6px; /* buttons, inputs, code */
+  --radius-md: 8px; /* cards */
+
+  /* Point the lab's base tokens at the brand palette. The data colours
+     (--field-blue, --coil-green, --current-yellow, --error-red) stay as they are. */
+  --font-sans: "Inter Tight", system-ui, -apple-system, sans-serif;
+  --ink:       var(--navy);
+  --grey-50:   var(--white);
+  --grey-100:  var(--surface-pale);
+  --grey-200:  var(--border-subtle);
+  --grey-400:  var(--border-strong);
+}
+
+/* ---------------------------------------------------------------------
+   Type: Inter Tight everywhere, in two weights only. SemiBold and Bold
+   both fall back to Medium. KaTeX and code keep their own fonts.
+   --------------------------------------------------------------------- */
+
+html, body { font-family: var(--font-sans); background: var(--white); color: var(--navy); }
+
+b, strong, h1, h2, h3, th, summary,
+.step-title, .segmented-options button.active, .details summary {
+  font-weight: 500;
+}
+
+/* Two-tone title: the lead phrase in steel blue, the rest in navy. */
+h1 { font-size: 25px; letter-spacing: -0.01em; color: var(--steel-blue); }
+h1 span { color: var(--navy); }
+h2 { letter-spacing: -0.01em; color: var(--navy); }
+
+/* Small group labels: uppercase, wide tracking, navy. */
+.eyebrow, h3, .details summary {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+
+/* Text colour is binary: navy on light. The brand has no dimmed grey
+   tier, so every muted text colour becomes navy. (Grey strokes on
+   reference lines are data, not text, and stay grey.) */
+.muted, .step-number, .step-note, .hint, .legend-mask, .diagnostics dt,
+.code-block figcaption, .slider-label {
+  color: var(--navy);
+}
+.tick text, .z-indicator text { fill: var(--navy); }
+
+a { color: var(--navy); text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.app-header a { text-decoration: underline; text-decoration-color: var(--border-strong); }
+.app-header a:hover { text-decoration-color: var(--navy); }
+
+/* ---------------------------------------------------------------------
+   Surfaces: flat white cards with hairline borders. No shadows or
+   gradients, and no warm cast.
+   --------------------------------------------------------------------- */
+
+.app-header { border-bottom: 1px solid var(--border-subtle); }
+.viz, .panel-section {
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+.readout { border-color: var(--border-subtle); }
+.plot-overlay { border-color: var(--border-subtle); border-radius: var(--radius-md); }
+.code-block pre { background: var(--surface-pale); border-radius: var(--radius-sm); color: var(--navy); }
+
+/* ---------------------------------------------------------------------
+   Controls. Buttons are secondary by default: a hairline outline on
+   white. Hover dims slightly and never changes colour.
+   --------------------------------------------------------------------- */
+
+button {
+  color: var(--navy);
+  background: var(--white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+}
+button:hover:not(:disabled) { background: var(--surface-pale); border-color: var(--border-subtle); }
+button:active:not(:disabled) { opacity: 0.85; }
+
+.segmented-options button:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.segmented-options button:last-child  { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+
+/* Selected state: mint fill with a teal hairline. Navy text keeps the
+   contrast that teal text could not. */
+.segmented-options button.active,
+.segmented-options button.active:hover {
+  background: var(--surface-mint);
+  border-color: var(--pf-teal);
+  z-index: 1;
+}
+.step.active,
+.step.active:hover:not(:disabled) {
+  background: var(--surface-mint);
+  border-color: var(--pf-teal);
+  box-shadow: none;
+}
+
+/* Focus: a 2px teal outline with a 2px offset, on every control. */
+:where(button, input, select, a, summary):focus-visible {
+  outline: 2px solid var(--pf-teal);
+  outline-offset: 2px;
+}
+
+/* Sliders and checkboxes are navy, because navy carries the weight and
+   teal is meant to be rare. */
+input[type="range"], .slider input, input[type="checkbox"] { accent-color: var(--navy); }
+
+/* ---------------------------------------------------------------------
+   Plot chrome: frames, axes and gridlines in navy hairlines. Data marks
+   (field, coils, current, reference lines) keep the scientific palette.
+   --------------------------------------------------------------------- */
+
+.field-plane .frame { stroke: var(--border-strong); }
+.tick line { stroke: var(--navy); }
+.z-indicator circle { stroke: var(--navy); }
+.z-indicator .dot { fill: var(--navy); }
+.legend-mask i { border-color: var(--border-strong); }
+
+/* "What to remember": the one navy surface in the panel, so it stands out
+   without using teal. White text on navy, as the brand's text rule says. */
+.remember {
+  margin-top: 8px;
+  padding: 12px 14px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: var(--radius-md);
+}
+.remember h3 { color: var(--white); }
+.remember .bullets li { margin-bottom: 6px; }
+.remember .bullets li:last-child { margin-bottom: 0; }
+.remember p { margin: 0; }
+
+/* Primary action: the one teal fill on the page, navy text for contrast. */
+button.primary {
+  background: var(--pf-teal);
+  border-color: var(--pf-teal);
+  color: var(--navy);
+  font-weight: 500;
+}
+button.primary:hover:not(:disabled) { background: var(--pf-teal); border-color: var(--pf-teal); opacity: 0.85; }
+button.primary:disabled { background: var(--surface-pale); border-color: var(--border-subtle); opacity: 1; color: rgba(0, 16, 46, 0.5); }
+
+/* Challenge: the match readout turns to the selected/achieved state when matched. */
+.challenge .match { border-color: var(--border-subtle); border-radius: var(--radius-sm); background: var(--white); }
+.challenge .match.matched { background: var(--surface-mint); border-color: var(--pf-teal); }
+.modes-table thead button.active { background: var(--surface-mint); border-color: var(--pf-teal); }
+.modes-table td.ok { background: var(--surface-mint); border-radius: var(--radius-sm); }
+.loss-plot .loss-line { stroke: var(--navy); }
+.viz > .panel-section { border-top-color: var(--border-subtle); background: transparent; }
